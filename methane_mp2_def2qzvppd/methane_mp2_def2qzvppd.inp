@@ -1,0 +1,30 @@
+! MP2 def2-QZVPPD AutoAux TightSCF SP moread Usesym
+
+
+%moinp "methane_hf_def2qzvppd/methane_hf_def2qzvppd.gbw"
+
+%scf
+ ConvForced true
+end
+
+%maxcore 2730
+
+%pal
+ nprocs 6
+end
+
+%mp2
+ Density relaxed
+ NatOrbs true
+end
+
+%method
+ SymThresh 5.0e-2
+end
+
+%output
+   print[p_mos] 1
+   print[p_basis] 2
+end
+
+* xyzfile 0 1 methane.xyz

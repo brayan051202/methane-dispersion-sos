@@ -1,0 +1,42 @@
+! DLPNO-CCSD(T) ANO-RCC-DZP Autoaux TightPNO Tightscf
+
+%mdci
+        LED 1
+        PrintLevel 3
+        LocMaxIterLed 600
+        LocMaxIter 300
+        LocTolLed 1e-6
+        DoLEDHF true
+        TCutPNO 3.33e-7
+        TCutPairs 1e-5
+end
+
+%maxcore 2730
+
+%pal
+   nprocs 6
+end
+
+%output
+   print[p_mos] 1
+   print[p_basis] 2
+end
+
+! Usesym
+
+%method 
+   SymThresh 5.0e-2
+end
+
+* XYZ 0 1 
+  C(1)     0.000000    0.000000    1.851462
+  H(1)     0.000000    1.025826    1.486257
+  H(1)     0.888392   -0.512913    1.486257
+  H(1)    -0.888392   -0.512913    1.486257
+  H(1)     0.000000    0.000000    2.940205
+  C(2)     0.000000    0.000000   -1.851462
+  H(2)     0.000000   -1.025826   -1.486257
+  H(2)    -0.888392    0.512913   -1.486257
+  H(2)     0.888392    0.512913   -1.486257
+  H(2)     0.000000    0.000000   -2.940205
+*

@@ -1,0 +1,133 @@
+# ============================================
+# JOB 1: CASSCF dímero 
+# ============================================
+! CASSCF Extrapolate(3/4,cc) TightSCF MORead
+
+%id "dimero_casscf"
+
+%maxcore 2730
+
+%pal
+  nprocs 6
+end
+
+%output
+  print[p_mos] 1
+  print[p_basis] 2
+end
+
+# Lee los orbitales del Job 1 del cálculo MP2 (Dímero)
+%moinp "mp2.mp2nat" 
+
+%method
+  SymThresh 5.0e-2
+end
+
+%casscf
+  nel    8
+  norb   8
+  nroots 1
+  mult   1
+end
+
+* xyz 0 1
+C   0.000000  -0.000140   1.859161
+H  -0.888551   0.513060   1.494685
+H   0.888551   0.513060   1.494685
+H   0.000000  -1.026339   1.494868
+H   0.000000   0.000089   2.948284
+C   0.000000   0.000140  -1.859161
+H   0.000000  -0.000089  -2.948284
+H  -0.888551  -0.513060  -1.494685
+H   0.888551  -0.513060  -1.494685
+H   0.000000   1.026339  -1.494868
+*
+
+$new_job
+
+# ============================================
+# JOB 2: CASSCF monómero aislado
+# ============================================
+! CASSCF Extrapolate(3/4,cc) TightSCF MORead
+
+%id "monomero_casscf"
+
+%maxcore 2730
+
+%pal
+  nprocs 6
+end
+
+%output
+  print[p_mos] 1
+  print[p_basis] 2
+end
+
+# Lee los orbitales del Job 2 del cálculo MP2 (Monómero)
+%moinp "mp2_job2.mp2nat"
+
+%method
+  SymThresh 5.0e-2
+end
+
+%casscf
+  nel    4
+  norb   4
+  nroots 1
+  mult   1
+end
+
+* xyz 0 1
+C   0.000000  -0.000140   1.859161
+H  -0.888551   0.513060   1.494685
+H   0.888551   0.513060   1.494685
+H   0.000000  -1.026339   1.494868
+H   0.000000   0.000089   2.948284
+*
+
+$new_job
+
+# ============================================
+# JOB 3: CASSCF monómero fantasma
+# ============================================
+! CASSCF Extrapolate(3/4,cc) TightSCF MORead
+
+%id "fantasma_casscf"
+
+%maxcore 2730
+
+%pal
+  nprocs 6
+end
+
+%output
+  print[p_mos] 1
+  print[p_basis] 2
+end
+
+# Lee los orbitales del Job 3 del cálculo MP2 (Fantasmas)
+%moinp "mp2_job3.mp2nat"
+
+%method
+  SymThresh 5.0e-2
+end
+
+%casscf
+  nel    4
+  norb   4
+  nroots 1
+  mult   1
+end
+
+* xyz 0 1
+C   0.000000  -0.000140   1.859161
+H  -0.888551   0.513060   1.494685
+H   0.888551   0.513060   1.494685
+H   0.000000  -1.026339   1.494868
+H   0.000000   0.000089   2.948284
+C :  0.000000   0.000140  -1.859161
+H :  0.000000  -0.000089  -2.948284
+H : -0.888551  -0.513060  -1.494685
+H :  0.888551  -0.513060  -1.494685
+H :  0.000000   1.026339  -1.494868
+*

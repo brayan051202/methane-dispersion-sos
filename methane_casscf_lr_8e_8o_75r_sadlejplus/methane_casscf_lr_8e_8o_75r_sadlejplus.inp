@@ -1,0 +1,111 @@
+!  TightSCF NoFrozenCore AutoAux moread
+%basis
+  NewGTO H
+    S 4
+      1 33.685014 0.006068
+      2 5.094788 0.045316
+      3 1.158786 0.202846
+      4 0.325840 0.503709
+    S 1
+      1 0.102741 1.00000
+    S 1
+      1 0.032400 1.00000
+    S 1
+      1 0.0102000 1.0000000
+    S 1
+      1 0.0032200 1.0000000
+    P 2
+      1 1.1588 0.188440
+      2 0.3258 0.882420
+    P 2
+      1 0.1027 0.117800
+      2 0.0324 0.004200
+    P 1
+      1 0.0102000 1.0000000
+  end
+  NewGTO C
+    S 5
+      1 5240.6353 0.000937
+      2 782.20480 0.007228
+      3 178.35083 0.036344
+      4 50.815942 0.130600
+      5 16.823562 0.318931
+    S 2
+      1 6.175776 0.438742
+      2 2.418049 0.214974
+    S 1
+      1 0.511900 1.0
+    S 1
+      1 0.156590 1.0
+    S 1
+      1 0.047900 1.0
+    S 1
+      1 0.0147000 1.0000000
+    S 1
+      1 0.0044800 1.0000000
+    P 4
+      1 18.841800 0.013887
+      2 4.159240 0.086279
+      3 1.206710 0.288744
+      4 0.385540 0.499411
+    P 1
+      1 0.121940 1.0
+    P 1
+      1 0.038568 1.0
+    P 1
+      1 0.0120000 1.0000000
+    D 2
+      1 1.206710 0.262852
+      2 0.385540 0.804300
+    D 2
+      1 0.121940 0.653500
+      2 0.038658 0.863600
+    D 1
+      1 0.0120000 1.0000000
+  end
+end
+
+%moinp "methane_mp2_sadlejplus/methane_mp2_sadlejplus.mp2nat"
+
+%maxcore 2730
+
+%pal
+ nprocs 6
+end
+
+%scf
+ MaxIter 500
+ LShift 0.5
+end
+
+%casscf
+ nel        8
+ norb       8
+ mult       1
+ nroots     1
+ TrafoStep  RI
+ OrbStep    SuperCI
+ SwitchStep DIIS
+ SwitchConv 0.01
+ MaxIter    200
+ gtol       1e-6
+ etol       1e-10
+end
+
+%mcrpa
+ NRoots             75
+ TolR               1e-5
+ TolLDP             1e-5
+ MaxRed             200
+ MaxIter            150
+ TDA                false
+ DoDipoleLength     true
+ DoDipoleVelocity   true
+end
+
+%output
+   print[p_mos] 1
+   print[p_basis] 2
+end
+
+* xyzfile 0 1 methane.xyz

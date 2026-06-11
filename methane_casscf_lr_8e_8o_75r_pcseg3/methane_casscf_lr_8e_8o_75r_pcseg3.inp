@@ -1,0 +1,46 @@
+! aug-pcseg-3 TightSCF NoFrozenCore AutoAux moread
+
+%moinp "methane_mp2_pcseg3/methane_mp2_pcseg3.mp2nat"
+
+%maxcore 2730
+
+%pal
+ nprocs 6
+end
+
+%scf
+ MaxIter 500
+ LShift 0.5
+end
+
+%casscf
+ nel        8
+ norb       8
+ mult       1
+ nroots     1
+ TrafoStep  RI
+ OrbStep    SuperCI
+ SwitchStep DIIS
+ SwitchConv 0.01
+ MaxIter    200
+ gtol       1e-6
+ etol       1e-10
+end
+
+%mcrpa
+ NRoots             75
+ TolR               1e-5
+ TolLDP             1e-5
+ MaxRed             200
+ MaxIter            150
+ TDA                false
+ DoDipoleLength     true
+ DoDipoleVelocity   true
+end
+
+%output
+   print[p_mos] 1
+   print[p_basis] 2
+end
+
+* xyzfile 0 1 methane.xyz

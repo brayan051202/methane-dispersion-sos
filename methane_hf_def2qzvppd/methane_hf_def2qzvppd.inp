@@ -1,0 +1,19 @@
+! RHF def2-QZVPPD TightSCF Usesym
+
+
+%maxcore 2730
+
+%pal
+ nprocs 6
+end
+
+%output
+ print[p_mos] 1
+ print[p_basis] 2
+end
+
+%method
+ SymThresh 5.0e-2
+end
+
+* xyzfile 0 1 methane.xyz

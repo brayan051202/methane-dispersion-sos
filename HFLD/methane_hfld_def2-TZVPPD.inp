@@ -1,0 +1,38 @@
+! HFLD def2-TZVPPD AutoAux RIJK TightSCF
+
+%mdci
+    LED 2               # Foster-Boys localization (Altamente recomendado para HFLD)
+    PrintLevel 3        # Imprime las contribuciones detalladas de los pares
+    LocMaxIterLed 600   # Límite de iteraciones para la localización de PNOs
+    LocMaxIter 300      # Límite de iteraciones para orbitales ocupados
+    LocTolLed 1e-6      # Tolerancia estricta para la localización
+    DoLEDHF true        # Descompone la energía HF (útil para el balance total)
+    
+    # Umbrales equivalentes a TightPNO (Cruciales para capturar bien la dispersión)
+    TCutPNO 3.33e-7     
+    TCutPairs 1e-5      
+end
+
+%scf
+    ConvForced true
+    MaxIter 300
+end
+
+%maxcore 2730           
+
+%pal
+    nprocs 6            
+end
+
+* XYZ 0 1 
+C(1)   0.000000  -0.000140   1.859161
+H(1)  -0.888551   0.513060   1.494685
+H(1)   0.888551   0.513060   1.494685
+H(1)   0.000000  -1.026339   1.494868
+H(1)   0.000000   0.000089   2.948284
+C(2)   0.000000   0.000140  -1.859161
+H(2)   0.000000  -0.000089  -2.948284
+H(2)  -0.888551  -0.513060  -1.494685
+H(2)   0.888551  -0.513060  -1.494685
+H(2)   0.000000   1.026339  -1.494868
+*

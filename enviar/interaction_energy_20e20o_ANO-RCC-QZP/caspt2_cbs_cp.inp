@@ -1,0 +1,130 @@
+# ============================================
+# JOB 1: FIC-CASPT2 dímero 
+# ============================================
+! CASSCF ANO-RCC-QZP TightSCF MORead
+
+%id "dimero_caspt2"
+
+%pal
+  nprocs 16
+end
+
+%output
+  print[p_mos] 1
+  print[p_basis] 2
+end
+
+# Lee los orbitales CASSCF ya convergidos del dímero
+%moinp "casscf_cbs_cp.gbw" 
+
+%method
+  SymThresh 5.0e-2
+end
+
+%casscf
+  nel    16
+  norb   16
+  mult   1
+  nroots 1
+  PTMethod FIC_CASPT2
+end
+
+* xyz 0 1
+C   0.000000  -0.000140   1.859161
+H  -0.888551   0.513060   1.494685
+H   0.888551   0.513060   1.494685
+H   0.000000  -1.026339   1.494868
+H   0.000000   0.000089   2.948284
+C   0.000000   0.000140  -1.859161
+H   0.000000  -0.000089  -2.948284
+H  -0.888551  -0.513060  -1.494685
+H   0.888551  -0.513060  -1.494685
+H   0.000000   1.026339  -1.494868
+*
+
+$new_job
+
+# ============================================
+# JOB 2: FIC-CASPT2 monómero aislado
+# ============================================
+! CASSCF ANO-RCC-QZP TightSCF MORead
+
+%id "monomero_caspt2"
+
+%pal
+  nprocs 16
+end
+
+%output
+  print[p_mos] 1
+  print[p_basis] 2
+end
+
+# Lee los orbitales CASSCF ya convergidos del monómero aislado
+%moinp "casscf_cbs_cp_job2.gbw"
+
+%method
+  SymThresh 5.0e-2
+end
+
+%casscf
+  nel    8
+  norb   8
+  mult   1
+  nroots 1
+  PTMethod FIC_CASPT2
+end
+
+* xyz 0 1
+C   0.000000  -0.000140   1.859161
+H  -0.888551   0.513060   1.494685
+H   0.888551   0.513060   1.494685
+H   0.000000  -1.026339   1.494868
+H   0.000000   0.000089   2.948284
+*
+
+$new_job
+
+# ============================================
+# JOB 3: FIC-CASPT2 monómero fantasma
+# ============================================
+! CASSCF ANO-RCC-QZP TightSCF MORead
+
+%id "fantasma_caspt2"
+
+%pal
+  nprocs 16
+end
+
+%output
+  print[p_mos] 1
+  print[p_basis] 2
+end
+
+# Lee los orbitales CASSCF ya convergidos del monómero fantasma
+%moinp "casscf_cbs_cp_job3.gbw"
+
+%method
+  SymThresh 5.0e-2
+end
+
+%casscf
+  nel    8
+  norb   8
+  mult   1
+  nroots 1
+  PTMethod FIC_CASPT2
+end
+
+* xyz 0 1
+C   0.000000  -0.000140   1.859161
+H  -0.888551   0.513060   1.494685
+H   0.888551   0.513060   1.494685
+H   0.000000  -1.026339   1.494868
+H   0.000000   0.000089   2.948284
+C :  0.000000   0.000140  -1.859161
+H :  0.000000  -0.000089  -2.948284
+H : -0.888551  -0.513060  -1.494685
+H :  0.888551  -0.513060  -1.494685
+H :  0.000000   1.026339  -1.494868
+*

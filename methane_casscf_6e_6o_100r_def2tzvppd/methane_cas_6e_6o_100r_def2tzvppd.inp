@@ -1,0 +1,34 @@
+! def2-TZVPPD nofrozencore AutoAux RI-JK conv ri-nevpt2 moread
+
+%moinp "methane_mp2_def2tzvppd/methane_mp2_def2tzvppd.mp2nat"
+
+%maxcore 2730
+
+%pal
+  nprocs 6
+end
+
+%scf
+  MaxIter 500
+  LShift 0.5
+end
+
+%casscf
+  nel 6
+  norb 6
+  mult 1
+  nroots 100
+  orbstep SuperCI
+  switchstep diis
+  switchconv = 0.01
+  trafostep ri
+  PTMethod sc_nevpt2
+  MaxIter 180
+end
+
+%output
+   print[p_mos] 1
+   print[p_basis] 2
+end
+
+* xyzfile 0 1 methane.xyz
